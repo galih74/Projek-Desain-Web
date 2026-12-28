@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SiTani Indonesia</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark gelap sticky-top">
+      <div class="container">
+       <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#home">
+    <img src="img/logo.jpg" alt="" width="40" height="40" class="rounded-circle">
+    <span>SiTani<span class="hijau">Indonesia</span></span>
+        </a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="nav">
+          <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="#home">Home</a><a class="nav-link" href="#about">About</a><a class="nav-link" href="#produk">Products</a><a class="nav-link" href="#layanan">Layanan</a><a class="nav-link" href="#gallery">Gallery</a><a class="nav-link" href="#contact">Contact</a>
+          </div>
+          <a class="btn btn-success ms-lg-3" href="#pesan">Pesan Panen</a>
+        </div>
+      </div>
+    </nav>
+
+    <section id="home" class="gelap text-start">
+      <div class="container">
+        <div class="hero-label mb-2">HASIL PANEN LOKAL TERPERCAYA</div>
+        <h1 class="fw-bold mb-3">Hasil panen segar<br>dari <span>petani lokal</span></h1>
+        <p class="hero-teks">Semarang, Demak, Kendal, Mranggen, dan Ungaran. Terhubung langsung untuk kebutuhan pangan dan hortikultura.</p>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-success px-4 py-2" href="#produk">Lihat Produk &rarr;</a>
+          <a class="btn btn-outline-light px-4 py-2" href="#about">Tentang Kami</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about"><div class="container"><div class="row g-4 align-items-center">
+      <div class="col-md-6"><div class="foto" style="height:380px"><img src="img/petani.jpg" alt="Lahan pertanian"></div></div>
+      <div class="col-md-6">
+        <div class="label-kecil">TENTANG KAMI</div>
+        <h2>Mengenal Lebih Dekat<br><span class="hijau">SiTani Indonesia</span></h2>
+        <p>Sistem Informasi Pertanian untuk mengelola data petani, lahan, penanaman, panen, dan penjualan secara terstruktur.</p>
+        <p>Kami menghadirkan informasi hasil panen dan layanan pertanian yang dapat menjadi referensi bagi pembeli.</p>
+        <div class="row g-3 mb-3">
+          <div class="col-6"><div class="p-3 rounded bg-success-subtle"><i class="bi bi-geo-alt fs-3 hijau"></i><br><b>Lahan Petani</b><br><small>Dari berbagai daerah</small></div></div>
+          <div class="col-6"><div class="p-3 rounded bg-success-subtle"><i class="bi bi-camera fs-3 hijau"></i><br><b>Galeri Tani</b><br><small>Kegiatan di lahan</small></div></div>
+        </div>
+        <a class="btn btn-success" href="#produk">Lihat Produk</a>
+      </div>
+    </div></div></section>
+
+    <section id="produk" class="abu"><div class="container">
+      <h2>Produk <span class="hijau">Hasil Panen</span></h2>
+      <div class="row g-2 mb-4">
+        <div class="col-md-6"><input id="cari" class="form-control" placeholder="Cari produk..."></div>
+        <div class="col-md-6"><select id="kategori" class="form-select"><option value="">Semua Kategori</option><option>Pangan</option><option>Hortikultura</option></select></div>
+      </div>
+      <div class="row g-4" id="daftar"></div>
+    </div></section>
+
+    <section id="pesan"><div class="container" style="max-width:760px">
+      <h2 class="text-center mb-4">Formulir <span class="hijau">Pemesanan</span></h2>
+      <form id="form" class="card shadow-sm p-4" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Nama Lengkap *</label><input class="form-control" id="nama" required minlength="3"><div class="invalid-feedback">Nama minimal 3 huruf.</div></div>
+          <div class="col-md-6"><label class="form-label">Email *</label><input type="email" class="form-control" id="email" placeholder="contoh@email.com" required><div class="invalid-feedback">Format email tidak valid.</div></div>
+          <div class="col-md-6"><label class="form-label">Nomor Telepon *</label><input type="tel" class="form-control" id="telp" pattern="[0-9]{10,13}" required><div class="invalid-feedback">Isi 10 sampai 13 angka.</div></div>
+          <div class="col-md-6"><label class="form-label">Pilih Produk *</label><select class="form-select" id="pilih" required><option value="">Pilih produk</option></select><div class="invalid-feedback">Pilih salah satu produk.</div></div>
+          <div class="col-md-6"><label class="form-label">Jumlah (kg) *</label><input type="number" class="form-control" id="jumlah" min="1" value="1" required><div class="invalid-feedback">Minimal 1 kg.</div></div>
+          <div class="col-md-6"><label class="form-label">Total Biaya</label><input class="form-control" id="total" value="Rp0" readonly></div>
+          <div class="col-12"><label class="form-label">Pesan / Keterangan</label><textarea class="form-control" id="ket" rows="3" placeholder="Tuliskan pesan Anda..."></textarea></div>
+          <div class="col-12 form-check ms-2"><input class="form-check-input" type="checkbox" id="setuju" required><label class="form-check-label" for="setuju">Saya menyetujui data yang dikirimkan.</label><div class="invalid-feedback">Centang persetujuan ini.</div></div>
+          <div class="col-12"><button class="btn btn-success w-100"><i class="bi bi-send"></i> Kirim Pemesanan</button></div>
+        </div>
+      </form>
+      <div id="hasil" class="alert alert-info mt-3 d-none" style="white-space:pre-line"></div>
+    </div></section>
+
+    <section id="layanan"><div class="container" style="max-width:760px">
+      <h2 class="text-center mb-4">Layanan <span class="hijau">Sewa Lahan</span></h2>
+      <form id="sewa" class="card shadow-sm p-4" novalidate>
+        <div class="mb-3">
+          <label class="form-label">Nama Penyewa *</label>
+          <input class="form-control" id="penyewa" required minlength="3">
+          <div class="invalid-feedback">Nama minimal 3 huruf.</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Tanggal Mulai *</label>
+          <input type="date" class="form-control" id="mulai" required>
+          <div class="invalid-feedback">Pilih tanggal mulai.</div>
+        </div>
+        <p class="mb-2">Isi jumlah layanan yang dipakai (0 jika tidak perlu).</p>
+        <div id="item"></div>
+        <div id="itemError" class="text-danger small d-none">Isi minimal satu layanan.</div>
+        <div class="fs-4 fw-bold text-end my-3">Total: <span id="totalSewa">Rp0</span></div>
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="setujuSewa" required>
+          <label class="form-check-label" for="setujuSewa">Saya menyetujui data yang dikirimkan.</label>
+          <div class="invalid-feedback">Centang persetujuan ini.</div>
+        </div>
+        <button class="btn btn-success">Pesan Layanan</button>
+      </form>
+      <div id="nota" class="alert alert-info mt-3 d-none" style="white-space:pre-line"></div>
+    </div></section>
+
+    <section id="gallery" class="abu">
+      <div class="container">
+        <h2 class="mb-4">Gallery</h2>
+        <div class="row g-3">
+          <div class="col-6 col-md-3">
+            <div class="foto"><img src="img/petanicabai.jpg" alt="Petani cabai"></div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="foto"><img src="img/petanijagung.jpg" alt="Petani jagung"></div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="foto"><img src="img/petanipadi.jpg" alt="Petani padi"></div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="foto"><img src="img/petanitomat.jpg" alt="Petani tomat"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact" class="gelap py-4">
+      <div class="container">
+        <div class="row g-3">
+          <div class="col-md-5">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <img src="img/logo.jpg" alt="" width="40" height="40" class="rounded-circle">
+              <b>SiTani Indonesia</b>
+            </div>
+            <p>Kelompok 12, Informatika Universitas PGRI Semarang.</p>
+          </div>
+          <div class="col-md-3">
+            <b>Menu</b><br>
+            <a href="#home">Home</a><br>
+            <a href="#about">About</a><br>
+            <a href="#produk">Products</a><br>
+            <a href="#gallery">Gallery</a>
+          </div>
+          <div class="col-md-4">
+            <b>Media Sosial</b>
+            <div class="d-flex flex-column gap-2 mt-2">
+              <a href="https://www.instagram.com/sitaniindonesia" target="_blank" rel="noopener"><i class="bi bi-instagram me-2"></i>@sitaniindonesia</a>
+              <a href="https://www.facebook.com/sitaniindonesia" target="_blank" rel="noopener"><i class="bi bi-facebook me-2"></i>SiTani Indonesia</a>
+              <a href="https://www.youtube.com/@sitaniindonesia" target="_blank" rel="noopener"><i class="bi bi-youtube me-2"></i>@sitaniindonesia</a>
+              <a href="https://www.tiktok.com/@sitaniindonesia" target="_blank" rel="noopener"><i class="bi bi-tiktok me-2"></i>@sitaniindonesia</a>
+            </div>
+          </div>
+        </div>
+        <hr class="my-3">
+        <p class="text-center small mb-0">&copy; 2026 SiTani Indonesia. Wujudkan harapan petani.</p>
+      </div>
+    </footer>
+
+    <div class="modal fade" id="modal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title" id="judul"></h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+      <div class="modal-body" id="info"></div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button><button class="btn btn-success" id="pesanIni" data-bs-dismiss="modal">Pesan Sekarang</button></div>
+    </div></div></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    </body>
+</html>
